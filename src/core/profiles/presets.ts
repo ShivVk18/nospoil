@@ -1,0 +1,61 @@
+import type { SpoilerProfile } from '../../shared/types';
+
+export function createDefaultProfiles(now = Date.now()): SpoilerProfile[] {
+  return [
+    {
+      id: 'avengers-doomsday',
+      name: 'Avengers: Doomsday',
+      enabled: true,
+      titles: ['Avengers: Doomsday', 'Doomsday'],
+      characters: ['Doctor Doom', 'Victor Von Doom', 'Robert Downey Jr', 'Reed Richards'],
+      keywords: ['Battleworld', 'Incursion', 'Multiverse Saga'],
+      phrases: ['post credit scene', 'dies in doomsday', 'doomsday ending'],
+      createdAt: now,
+      updatedAt: now,
+    },
+    {
+      id: 'spider-man',
+      name: 'Spider-Man',
+      enabled: false,
+      titles: ['Spider-Man 4', 'Brand New Day'],
+      characters: ['Peter Parker', 'Miles Morales', 'Kingpin', 'Symbiote'],
+      keywords: ['Spider-Man', 'Spiderverse'],
+      phrases: ['spider-man ending', 'peter parker dies', 'post credit'],
+      createdAt: now,
+      updatedAt: now,
+    },
+    {
+      id: 'one-piece',
+      name: 'One Piece',
+      enabled: false,
+      titles: ['One Piece', 'Elbaph'],
+      characters: ['Luffy', 'Imu', 'Joy Boy', 'Shanks', 'Blackbeard'],
+      keywords: ['Gear 5', 'Void Century', 'One Piece spoilers'],
+      phrases: ['raw scans', 'chapter leaks', 'full summary'],
+      createdAt: now,
+      updatedAt: now,
+    },
+    {
+      id: 'stranger-things',
+      name: 'Stranger Things',
+      enabled: false,
+      titles: ['Stranger Things', 'Stranger Things 5'],
+      characters: ['Vecna', 'Eleven', 'Hawkins', 'Will Byers'],
+      keywords: ['Upside Down', 'Mind Flayer'],
+      phrases: ['stranger things finale', 'dies in season 5'],
+      createdAt: now,
+      updatedAt: now,
+    },
+    {
+      id: 'ipl-2027',
+      name: 'IPL 2027',
+      enabled: false,
+      titles: ['IPL 2027', 'IPL Final'],
+      characters: ['RCB', 'CSK', 'MI', 'KKR'],
+      keywords: ['IPL', 'Super Over', 'Hat-trick'],
+      phrases: ['won the match', 'chasing target', 'match result'],
+      createdAt: now,
+      updatedAt: now,
+    },
+  ];
+}
