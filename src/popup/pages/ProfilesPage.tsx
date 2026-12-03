@@ -1,4 +1,5 @@
 import { Plus, Pencil, Trash2 } from 'lucide-react';
+import { discoverContextForProfile } from '../../core/context';
 import type { SpoilerProfile } from '../../shared/types';
 import { Toggle } from '../components/Toggle';
 
@@ -45,11 +46,7 @@ export function ProfilesPage({
       ) : (
         <div className="space-y-2">
           {profiles.map((profile) => {
-            const totalTerms =
-              profile.titles.length +
-              profile.characters.length +
-              profile.keywords.length +
-              profile.phrases.length;
+            const ctx = discoverContextForProfile(profile);
 
             return (
               <div
@@ -62,14 +59,14 @@ export function ProfilesPage({
                       <h3 className="truncate text-xs font-semibold text-white">
                         {profile.name}
                       </h3>
-                      <span className="rounded bg-white/[0.06] px-1.5 py-0.5 text-[10px] text-[#9ca3af]">
-                        {totalTerms} terms
+                      <span className="rounded bg-emerald-500/10 px-1.5 py-0.5 text-[10px] text-emerald-300">
+                        {ctx.hasRichContext ? 'Auto-context' : 'Semantic'}
                       </span>
                     </div>
                     <p className="mt-1 truncate text-[11px] text-[#8b92a2]">
-                      {[...profile.titles, ...profile.characters, ...profile.keywords]
-                        .slice(0, 4)
-                        .join(' · ') || 'No terms added'}
+                      {ctx.characters.length > 0
+                        ? ctx.characters.slice(0, 4).join(' · ')
+                        : 'Automatic semantic spoiler protection'}
                     </p>
                   </div>
                   <Toggle

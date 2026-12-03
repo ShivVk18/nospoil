@@ -64,6 +64,12 @@
   letter-spacing: 0.02em;
 }
 
+.spoilershield-badge--alert {
+  background: rgba(229, 83, 75, 0.16);
+  border-color: rgba(229, 83, 75, 0.38);
+  color: #f87171;
+}
+
 .spoilershield-title {
   margin: 0;
   font-size: 14px;

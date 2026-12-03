@@ -1,4 +1,5 @@
 import { Shield, ShieldOff, Flame, ChevronRight, EyeOff } from 'lucide-react';
+import { discoverContextForProfile } from '../../core/context';
 import type { ExtensionSettings, ProtectionStats, SpoilerProfile } from '../../shared/types';
 import { Toggle } from '../components/Toggle';
 
@@ -143,11 +144,7 @@ export function DashboardPage({
         ) : (
           <div className="space-y-2">
             {profiles.slice(0, 4).map((profile) => {
-              const termCount =
-                profile.titles.length +
-                profile.characters.length +
-                profile.keywords.length +
-                profile.phrases.length;
+              const ctx = discoverContextForProfile(profile);
 
               return (
                 <div
@@ -159,7 +156,9 @@ export function DashboardPage({
                       {profile.name}
                     </p>
                     <p className="text-[11px] text-[#8b92a2]">
-                      {termCount} {termCount === 1 ? 'term' : 'terms'}
+                      {ctx.hasRichContext
+                        ? `Auto-context · ${ctx.characters.length} entities`
+                        : 'Semantic protection'}
                     </p>
                   </div>
                   <Toggle

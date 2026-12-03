@@ -53,6 +53,9 @@ export function applyProtection(
   removeProtection(postEl);
 
   const profileName = detection.matchedProfile?.name ?? 'configured topic';
+  const categoryLabel = detection.category;
+  const isHighSeverity =
+    detection.category === 'MAJOR SPOILER' || detection.category === 'LEAK';
 
   if (mode === 'warning') {
     postEl.classList.add(HOST_CLASS, 'spoilershield-mode-warning');
@@ -68,10 +71,12 @@ export function applyProtection(
     const text = document.createElement('div');
     text.className = 'spoilershield-warning-text';
     const strong = document.createElement('strong');
-    strong.textContent = 'Potential spoiler detected: ';
+    strong.textContent = `${categoryLabel} (${detection.confidence}%): `;
     text.appendChild(strong);
     text.appendChild(
-      document.createTextNode(`This post may contain a ${profileName} spoiler.`)
+      document.createTextNode(
+        `${profileName} — ${detection.reason || 'Potential story revelation.'}`
+      )
     );
 
     const dismissBtn = document.createElement('button');
@@ -108,17 +113,22 @@ export function applyProtection(
   });
 
   const badge = document.createElement('span');
-  badge.className = 'spoilershield-badge';
+  badge.className = `spoilershield-badge ${
+    isHighSeverity ? 'spoilershield-badge--alert' : ''
+  }`;
   badge.appendChild(createShieldIconSvg());
-  badge.appendChild(document.createTextNode(profileName));
+  badge.appendChild(
+    document.createTextNode(`${categoryLabel} · ${profileName}`)
+  );
 
   const title = document.createElement('p');
   title.className = 'spoilershield-title';
-  title.textContent = 'Potential spoiler detected.';
+  title.textContent = `Potential ${profileName} spoiler (${detection.confidence}% confidence)`;
 
   const subtitle = document.createElement('p');
   subtitle.className = 'spoilershield-subtitle';
-  subtitle.textContent = `This post may contain an ${profileName} spoiler.`;
+  subtitle.textContent =
+    detection.reason || `This post may contain a ${profileName} spoiler.`;
 
   const revealBtn = document.createElement('button');
   revealBtn.type = 'button';

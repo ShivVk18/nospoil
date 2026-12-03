@@ -3,21 +3,21 @@ import { Lock, Cpu, Globe, Database } from 'lucide-react';
 const GUARANTEES = [
   {
     icon: Cpu,
-    title: '100% Local Deterministic Detection',
+    title: 'Hybrid Local Semantic Engine',
     description:
-      'All keyword, phrase, and rule-based matching runs locally inside your browser tab. No external AI APIs or remote servers are ever called.',
+      'Combines automatic title context discovery with local intent classification (SAFE, POTENTIAL SPOILER, MAJOR SPOILER, LEAK). No external AI APIs or remote servers are ever called.',
   },
   {
     icon: Database,
     title: 'Zero Tweet Content Stored',
     description:
-      'SpoilerShield never saves tweet text, author handles, URLs, or direct messages. Only your profiles, preferences, and aggregate hit counts are stored in chrome.storage.local.',
+      'SpoilerShield never saves tweet text, author handles, or URLs. In-memory classification caching uses non-cryptographic hashes only.',
   },
   {
     icon: Globe,
-    title: 'Minimal Site Permissions',
+    title: 'Honest Limitations',
     description:
-      'Host access is strictly limited to x.com and twitter.com. SpoilerShield cannot read or run on any other website.',
+      'No local classifier guarantees 100% spoiler detection. Ambiguous reactions are separated from major plot revelations, and you can always reveal any post in one click.',
   },
   {
     icon: Lock,

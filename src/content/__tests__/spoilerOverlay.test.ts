@@ -16,11 +16,12 @@ const mockProfile: SpoilerProfile = {
 
 const mockDetection: DetectionResult = {
   isSpoiler: true,
+  category: 'MAJOR SPOILER',
+  confidence: 88,
   matchedProfile: mockProfile,
   matchedProfiles: [mockProfile],
   matchedKeywords: ['Avengers: Doomsday'],
-  score: 45,
-  reason: 'Matched title "Avengers: Doomsday"',
+  reason: 'Major plot revelation ("ending") involving Avengers: Doomsday',
 };
 
 function createTweet(): HTMLElement {
@@ -48,7 +49,7 @@ describe('spoilerOverlay', () => {
     applyProtection(tweet, 'blur', mockDetection, onReveal);
 
     expect(tweet.classList.contains('spoilershield-mode-blur')).toBe(true);
-    expect(tweet.textContent).toContain('Potential spoiler detected.');
+    expect(tweet.textContent).toContain('MAJOR SPOILER');
     expect(tweet.textContent).toContain('Avengers: Doomsday');
 
     const btn = tweet.querySelector<HTMLButtonElement>('.spoilershield-btn');
