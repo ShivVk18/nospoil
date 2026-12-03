@@ -128,6 +128,9 @@ class SpoilerShieldController {
     });
 
     if (!this.countedSignatures.has(signature) && detection.matchedProfile) {
+      if (this.countedSignatures.size >= 2000) {
+        this.countedSignatures.clear();
+      }
       this.countedSignatures.add(signature);
       void recordSpoilerHit(detection.matchedProfile.id);
     }
