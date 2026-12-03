@@ -94,7 +94,7 @@ export function ProfileEditorPage({
         </div>
       )}
 
-      <div className="space-y-2.5 rounded-xl border border-white/[0.07] bg-[#14161b] p-3.5">
+      <div className="space-y-2.5 rounded-xl border border-emerald-500/15 bg-[#101512] p-3.5">
         <div className="flex items-center justify-between gap-3">
           <div className="flex-1">
             <label className="mb-1 block text-[11px] font-medium text-[#9ca3af]">
@@ -184,7 +184,7 @@ export function ProfileEditorPage({
         <button
           type="submit"
           disabled={saving}
-          className="inline-flex items-center gap-1.5 rounded-lg bg-[#e5534b] px-3.5 py-1.5 text-xs font-medium text-white transition-colors hover:bg-[#d64840] disabled:opacity-50"
+          className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-600 px-3.5 py-1.5 text-xs font-medium text-white transition-colors hover:bg-emerald-500 disabled:opacity-50"
         >
           <Check className="h-3.5 w-3.5" />
           {saving ? 'Saving...' : 'Save Profile'}

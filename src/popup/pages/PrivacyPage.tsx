@@ -30,7 +30,7 @@ const GUARANTEES = [
 export function PrivacyPage() {
   return (
     <div className="space-y-3">
-      <div className="rounded-xl border border-white/[0.08] bg-[#14161b] p-3.5">
+      <div className="rounded-xl border border-emerald-500/20 bg-[#101512] p-3.5">
         <h2 className="text-sm font-semibold text-white">Privacy-First Architecture</h2>
         <p className="mt-1 text-xs leading-relaxed text-[#8b92a2]">
           SpoilerShield is designed so your social feed never leaves your device.
@@ -41,9 +41,9 @@ export function PrivacyPage() {
         {GUARANTEES.map(({ icon: Icon, title, description }) => (
           <div
             key={title}
-            className="flex items-start gap-3 rounded-xl border border-white/[0.07] bg-[#14161b] p-3"
+            className="flex items-start gap-3 rounded-xl border border-emerald-500/15 bg-[#101512] p-3"
           >
-            <div className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[#e5534b]/12 text-[#f2746d]">
+            <div className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-emerald-500/25 bg-emerald-500/12 text-emerald-400">
               <Icon className="h-3.5 w-3.5" />
             </div>
             <div>

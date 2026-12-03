@@ -8,24 +8,24 @@
     max-height: 600px;
     margin: 0;
     padding: 0;
-    background-color: #0d0e11;
-    color: #f3f4f6;
+    background-color: #090c0a;
+    color: #ecfdf5;
     font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
     overflow-x: hidden;
   }
 
-  /* Subtle dark scrollbar */
+  /* Subtle Doomsday dark scrollbar */
   ::-webkit-scrollbar {
     width: 6px;
   }
   ::-webkit-scrollbar-track {
-    background: #0d0e11;
+    background: #090c0a;
   }
   ::-webkit-scrollbar-thumb {
-    background: #262932;
+    background: #1b2a22;
     border-radius: 9999px;
   }
   ::-webkit-scrollbar-thumb:hover {
-    background: #363a46;
+    background: #274033;
   }
 }

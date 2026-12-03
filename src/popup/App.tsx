@@ -36,29 +36,34 @@ export default function App() {
   };
 
   return (
-    <div className="flex h-[540px] w-[380px] flex-col bg-[#0d0e11] text-[#f3f4f6]">
+    <div className="flex h-[540px] w-[380px] flex-col bg-[#090c0a] text-[#ecfdf5]">
       {/* Header */}
-      <header className="flex shrink-0 items-center justify-between border-b border-white/[0.07] px-4 py-3">
+      <header className="flex shrink-0 items-center justify-between border-b border-emerald-500/15 bg-[#0c100e] px-4 py-3">
         <div className="flex items-center gap-2.5">
-          <div className="flex h-8 w-8 items-center justify-center rounded-lg border border-[#e5534b]/30 bg-[#e5534b]/15 text-[#f2746d]">
+          <div className="flex h-8 w-8 items-center justify-center rounded-lg border border-emerald-400/35 bg-emerald-500/15 text-emerald-400">
             <Shield className="h-4 w-4" />
           </div>
           <div>
-            <h1 className="text-sm font-semibold tracking-tight text-white">
-              SpoilerShield
-            </h1>
-            <p className="text-[11px] text-[#8b92a2]">X / Twitter protection</p>
+            <div className="flex items-center gap-1.5">
+              <h1 className="text-sm font-semibold tracking-tight text-white">
+                SpoilerShield
+              </h1>
+              <span className="rounded border border-emerald-500/30 bg-emerald-500/10 px-1.5 py-0.2 text-[9px] font-semibold uppercase tracking-wider text-emerald-300">
+                Doomsday
+              </span>
+            </div>
+            <p className="text-[11px] text-[#7c8c83]">Avengers: Doomsday Protocol</p>
           </div>
         </div>
         {settings && (
           <span
-            className={`rounded-full px-2 py-0.5 text-[10px] font-medium ${
+            className={`rounded-full border px-2 py-0.5 text-[10px] font-medium ${
               settings.enabled
-                ? 'bg-emerald-500/12 text-emerald-400'
-                : 'bg-white/[0.06] text-[#8b92a2]'
+                ? 'border-emerald-500/30 bg-emerald-500/12 text-emerald-300'
+                : 'border-white/10 bg-white/[0.05] text-[#7c8c83]'
             }`}
           >
-            {settings.enabled ? 'Active' : 'Paused'}
+            {settings.enabled ? 'Shield Up' : 'Paused'}
           </span>
         )}
       </header>

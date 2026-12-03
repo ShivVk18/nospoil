@@ -18,7 +18,7 @@ export function NavBar({ activeScreen, onNavigate }: NavBarProps) {
   const current = activeScreen === 'editor' ? 'profiles' : activeScreen;
 
   return (
-    <nav className="grid grid-cols-4 border-t border-white/[0.07] bg-[#111318] px-2 py-1.5">
+    <nav className="grid grid-cols-4 border-t border-emerald-500/15 bg-[#0c100e] px-2 py-1.5">
       {NAV_ITEMS.map(({ id, label, icon: Icon }) => {
         const isActive = current === id;
         return (
@@ -28,8 +28,8 @@ export function NavBar({ activeScreen, onNavigate }: NavBarProps) {
             onClick={() => onNavigate(id)}
             className={`flex flex-col items-center justify-center gap-1 rounded-lg py-1.5 text-[11px] font-medium transition-colors ${
               isActive
-                ? 'bg-white/[0.06] text-[#f2746d]'
-                : 'text-[#8b92a2] hover:text-[#e5e7eb]'
+                ? 'bg-emerald-500/12 text-emerald-400'
+                : 'text-[#7c8c83] hover:text-[#e5f2eb]'
             }`}
           >
             <Icon className="h-4 w-4" />

@@ -83,13 +83,13 @@ export function SettingsPage({
                 onClick={() => onUpdateSettings({ protectionMode: id })}
                 className={`flex w-full items-start gap-3 rounded-xl border p-3 text-left transition-colors ${
                   selected
-                    ? 'border-[#e5534b]/50 bg-[#e5534b]/10'
-                    : 'border-white/[0.07] bg-[#14161b] hover:border-white/[0.14]'
+                    ? 'border-emerald-500/50 bg-emerald-500/10'
+                    : 'border-emerald-500/15 bg-[#101512] hover:border-emerald-500/30'
                 }`}
               >
                 <Icon
                   className={`mt-0.5 h-4 w-4 shrink-0 ${
-                    selected ? 'text-[#f2746d]' : 'text-[#8b92a2]'
+                    selected ? 'text-emerald-400' : 'text-[#7c8c83]'
                   }`}
                 />
                 <div>
@@ -119,8 +119,8 @@ export function SettingsPage({
                 onClick={() => onUpdateSettings({ sensitivity: id })}
                 className={`w-full rounded-xl border p-3 text-left transition-colors ${
                   selected
-                    ? 'border-[#e5534b]/50 bg-[#e5534b]/10'
-                    : 'border-white/[0.07] bg-[#14161b] hover:border-white/[0.14]'
+                    ? 'border-emerald-500/50 bg-emerald-500/10'
+                    : 'border-emerald-500/15 bg-[#101512] hover:border-emerald-500/30'
                 }`}
               >
                 <div className="flex items-center justify-between">
@@ -128,7 +128,7 @@ export function SettingsPage({
                   <span
                     className={`h-2.5 w-2.5 rounded-full border ${
                       selected
-                        ? 'border-[#e5534b] bg-[#e5534b]'
+                        ? 'border-emerald-400 bg-emerald-400'
                         : 'border-white/20 bg-transparent'
                     }`}
                   />
@@ -143,7 +143,7 @@ export function SettingsPage({
       </section>
 
       {/* Local Stats Reset */}
-      <section className="flex items-center justify-between rounded-xl border border-white/[0.07] bg-[#14161b] px-3.5 py-2.5">
+      <section className="flex items-center justify-between rounded-xl border border-emerald-500/15 bg-[#101512] px-3.5 py-2.5">
         <div>
           <p className="text-xs font-medium text-white">Protection Counters</p>
           <p className="text-[11px] text-[#8b92a2]">Reset local hidden post counts</p>

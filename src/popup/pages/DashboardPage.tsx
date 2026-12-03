@@ -37,13 +37,13 @@ export function DashboardPage({
   return (
     <div className="space-y-3.5">
       {/* Protection Status Card */}
-      <section className="rounded-xl border border-white/[0.08] bg-[#14161b] p-3.5">
+      <section className="rounded-xl border border-emerald-500/20 bg-[#101512] p-3.5">
         <div className="flex items-center justify-between gap-3">
           <div className="flex items-center gap-3">
             <div
               className={`flex h-9 w-9 items-center justify-center rounded-lg border ${
                 settings.enabled
-                  ? 'border-[#e5534b]/30 bg-[#e5534b]/15 text-[#f2746d]'
+                  ? 'border-emerald-400/35 bg-emerald-500/15 text-emerald-400'
                   : 'border-white/10 bg-white/[0.04] text-[#6b7280]'
               }`}
             >
@@ -83,9 +83,9 @@ export function DashboardPage({
 
       {/* Metrics Grid */}
       <section className="grid grid-cols-2 gap-2.5">
-        <div className="rounded-xl border border-white/[0.07] bg-[#14161b] p-3">
-          <div className="flex items-center gap-1.5 text-[11px] font-medium text-[#8b92a2]">
-            <EyeOff className="h-3.5 w-3.5 text-[#f2746d]" />
+        <div className="rounded-xl border border-emerald-500/15 bg-[#101512] p-3">
+          <div className="flex items-center gap-1.5 text-[11px] font-medium text-[#7c8c83]">
+            <EyeOff className="h-3.5 w-3.5 text-emerald-400" />
             <span>Hidden Today</span>
           </div>
           <p className="mt-1.5 text-xl font-semibold tracking-tight text-white">
@@ -93,9 +93,9 @@ export function DashboardPage({
           </p>
         </div>
 
-        <div className="rounded-xl border border-white/[0.07] bg-[#14161b] p-3">
-          <div className="flex items-center gap-1.5 text-[11px] font-medium text-[#8b92a2]">
-            <Shield className="h-3.5 w-3.5 text-[#8b92a2]" />
+        <div className="rounded-xl border border-emerald-500/15 bg-[#101512] p-3">
+          <div className="flex items-center gap-1.5 text-[11px] font-medium text-[#7c8c83]">
+            <Shield className="h-3.5 w-3.5 text-emerald-400/80" />
             <span>Total Hidden</span>
           </div>
           <p className="mt-1.5 text-xl font-semibold tracking-tight text-white">
@@ -105,31 +105,31 @@ export function DashboardPage({
       </section>
 
       {/* Most Triggered Profile */}
-      <section className="flex items-center justify-between rounded-xl border border-white/[0.07] bg-[#14161b] px-3.5 py-2.5">
+      <section className="flex items-center justify-between rounded-xl border border-emerald-500/15 bg-[#101512] px-3.5 py-2.5">
         <div className="flex items-center gap-2.5">
-          <Flame className="h-4 w-4 text-[#f2746d]" />
+          <Flame className="h-4 w-4 text-emerald-400" />
           <div>
-            <p className="text-[11px] text-[#8b92a2]">Most triggered profile</p>
+            <p className="text-[11px] text-[#7c8c83]">Most triggered profile</p>
             <p className="text-xs font-medium text-white">{topProfileName}</p>
           </div>
         </div>
         {topHits > 0 && (
-          <span className="rounded-md bg-white/[0.05] px-2 py-0.5 text-[11px] text-[#9ca3af]">
+          <span className="rounded-md border border-emerald-500/20 bg-emerald-500/10 px-2 py-0.5 text-[11px] text-emerald-300">
             {topHits} {topHits === 1 ? 'hit' : 'hits'}
           </span>
         )}
       </section>
 
       {/* Active Spoiler Profiles */}
-      <section className="rounded-xl border border-white/[0.07] bg-[#14161b] p-3.5">
+      <section className="rounded-xl border border-emerald-500/15 bg-[#101512] p-3.5">
         <div className="mb-2.5 flex items-center justify-between">
-          <h2 className="text-xs font-semibold uppercase tracking-wider text-[#8b92a2]">
+          <h2 className="text-xs font-semibold uppercase tracking-wider text-[#7c8c83]">
             Spoiler Profiles
           </h2>
           <button
             type="button"
             onClick={onOpenProfiles}
-            className="inline-flex items-center gap-0.5 text-xs font-medium text-[#f2746d] hover:text-[#ff8a84]"
+            className="inline-flex items-center gap-0.5 text-xs font-medium text-emerald-400 hover:text-emerald-300"
           >
             Manage
             <ChevronRight className="h-3.5 w-3.5" />
@@ -152,7 +152,7 @@ export function DashboardPage({
               return (
                 <div
                   key={profile.id}
-                  className="flex items-center justify-between rounded-lg border border-white/[0.05] bg-[#191c23] px-3 py-2"
+                  className="flex items-center justify-between rounded-lg border border-emerald-500/10 bg-[#151c18] px-3 py-2"
                 >
                   <div className="min-w-0 pr-2">
                     <p className="truncate text-xs font-medium text-white">

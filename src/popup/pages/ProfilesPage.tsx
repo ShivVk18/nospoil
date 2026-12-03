@@ -29,7 +29,7 @@ export function ProfilesPage({
         <button
           type="button"
           onClick={onCreateProfile}
-          className="inline-flex items-center gap-1.5 rounded-lg bg-[#e5534b] px-3 py-1.5 text-xs font-medium text-white transition-colors hover:bg-[#d64840]"
+          className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-600 px-3 py-1.5 text-xs font-medium text-white transition-colors hover:bg-emerald-500"
         >
           <Plus className="h-3.5 w-3.5" />
           New Profile
@@ -54,7 +54,7 @@ export function ProfilesPage({
             return (
               <div
                 key={profile.id}
-                className="rounded-xl border border-white/[0.07] bg-[#14161b] p-3 transition-colors hover:border-white/[0.12]"
+                className="rounded-xl border border-emerald-500/15 bg-[#101512] p-3 transition-colors hover:border-emerald-500/30"
               >
                 <div className="flex items-start justify-between gap-2">
                   <div className="min-w-0">

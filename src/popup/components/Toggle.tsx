@@ -12,10 +12,10 @@ export function Toggle({ checked, onChange, label }: ToggleProps) {
       aria-checked={checked}
       aria-label={label}
       onClick={() => onChange(!checked)}
-      className={`relative inline-flex h-5 w-9 shrink-0 cursor-pointer items-center rounded-full border transition-colors duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#e5534b]/60 ${
+      className={`relative inline-flex h-5 w-9 shrink-0 cursor-pointer items-center rounded-full border transition-colors duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500/60 ${
         checked
-          ? 'border-[#e5534b]/60 bg-[#e5534b]'
-          : 'border-white/10 bg-[#23262f]'
+          ? 'border-emerald-400/60 bg-emerald-600'
+          : 'border-white/10 bg-[#1a221d]'
       }`}
     >
       <span
