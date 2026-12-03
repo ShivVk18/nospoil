@@ -1,0 +1,31 @@
+@import "tailwindcss";
+
+@layer base {
+  html,
+  body {
+    width: 380px;
+    min-height: 520px;
+    max-height: 600px;
+    margin: 0;
+    padding: 0;
+    background-color: #0d0e11;
+    color: #f3f4f6;
+    font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+    overflow-x: hidden;
+  }
+
+  /* Subtle dark scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #0d0e11;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #262932;
+    border-radius: 9999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #363a46;
+  }
+}
