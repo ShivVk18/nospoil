@@ -1,0 +1,178 @@
+import { Shield, ShieldOff, Flame, ChevronRight, EyeOff } from 'lucide-react';
+import type { ExtensionSettings, ProtectionStats, SpoilerProfile } from '../../shared/types';
+import { Toggle } from '../components/Toggle';
+
+interface DashboardPageProps {
+  settings: ExtensionSettings;
+  profiles: SpoilerProfile[];
+  stats: ProtectionStats;
+  onToggleProtection: (enabled: boolean) => void;
+  onToggleProfile: (id: string, enabled: boolean) => void;
+  onOpenProfiles: () => void;
+}
+
+export function DashboardPage({
+  settings,
+  profiles,
+  stats,
+  onToggleProtection,
+  onToggleProfile,
+  onOpenProfiles,
+}: DashboardPageProps) {
+  const activeProfiles = profiles.filter((p) => p.enabled);
+
+  // Determine most frequently triggered profile
+  let topProfileName = 'None yet';
+  let topHits = 0;
+  for (const [profileId, hits] of Object.entries(stats.profileHits)) {
+    if (hits > topHits) {
+      const found = profiles.find((p) => p.id === profileId);
+      if (found) {
+        topHits = hits;
+        topProfileName = found.name;
+      }
+    }
+  }
+
+  return (
+    <div className="space-y-3.5">
+      {/* Protection Status Card */}
+      <section className="rounded-xl border border-white/[0.08] bg-[#14161b] p-3.5">
+        <div className="flex items-center justify-between gap-3">
+          <div className="flex items-center gap-3">
+            <div
+              className={`flex h-9 w-9 items-center justify-center rounded-lg border ${
+                settings.enabled
+                  ? 'border-[#e5534b]/30 bg-[#e5534b]/15 text-[#f2746d]'
+                  : 'border-white/10 bg-white/[0.04] text-[#6b7280]'
+              }`}
+            >
+              {settings.enabled ? (
+                <Shield className="h-4 w-4" />
+              ) : (
+                <ShieldOff className="h-4 w-4" />
+              )}
+            </div>
+            <div>
+              <div className="flex items-center gap-2">
+                <span className="text-sm font-semibold text-white">
+                  {settings.enabled ? 'Protection Active' : 'Protection Paused'}
+                </span>
+                <span
+                  className={`h-1.5 w-1.5 rounded-full ${
+                    settings.enabled ? 'bg-emerald-400' : 'bg-[#6b7280]'
+                  }`}
+                />
+              </div>
+              <p className="text-xs text-[#8b92a2]">
+                {settings.enabled
+                  ? `${activeProfiles.length} active ${
+                      activeProfiles.length === 1 ? 'profile' : 'profiles'
+                    } · ${settings.protectionMode} mode`
+                  : 'Posts on X/Twitter are currently unfiltered'}
+              </p>
+            </div>
+          </div>
+          <Toggle
+            checked={settings.enabled}
+            onChange={onToggleProtection}
+            label="Toggle spoiler protection"
+          />
+        </div>
+      </section>
+
+      {/* Metrics Grid */}
+      <section className="grid grid-cols-2 gap-2.5">
+        <div className="rounded-xl border border-white/[0.07] bg-[#14161b] p-3">
+          <div className="flex items-center gap-1.5 text-[11px] font-medium text-[#8b92a2]">
+            <EyeOff className="h-3.5 w-3.5 text-[#f2746d]" />
+            <span>Hidden Today</span>
+          </div>
+          <p className="mt-1.5 text-xl font-semibold tracking-tight text-white">
+            {stats.hiddenToday}
+          </p>
+        </div>
+
+        <div className="rounded-xl border border-white/[0.07] bg-[#14161b] p-3">
+          <div className="flex items-center gap-1.5 text-[11px] font-medium text-[#8b92a2]">
+            <Shield className="h-3.5 w-3.5 text-[#8b92a2]" />
+            <span>Total Hidden</span>
+          </div>
+          <p className="mt-1.5 text-xl font-semibold tracking-tight text-white">
+            {stats.totalHidden}
+          </p>
+        </div>
+      </section>
+
+      {/* Most Triggered Profile */}
+      <section className="flex items-center justify-between rounded-xl border border-white/[0.07] bg-[#14161b] px-3.5 py-2.5">
+        <div className="flex items-center gap-2.5">
+          <Flame className="h-4 w-4 text-[#f2746d]" />
+          <div>
+            <p className="text-[11px] text-[#8b92a2]">Most triggered profile</p>
+            <p className="text-xs font-medium text-white">{topProfileName}</p>
+          </div>
+        </div>
+        {topHits > 0 && (
+          <span className="rounded-md bg-white/[0.05] px-2 py-0.5 text-[11px] text-[#9ca3af]">
+            {topHits} {topHits === 1 ? 'hit' : 'hits'}
+          </span>
+        )}
+      </section>
+
+      {/* Active Spoiler Profiles */}
+      <section className="rounded-xl border border-white/[0.07] bg-[#14161b] p-3.5">
+        <div className="mb-2.5 flex items-center justify-between">
+          <h2 className="text-xs font-semibold uppercase tracking-wider text-[#8b92a2]">
+            Spoiler Profiles
+          </h2>
+          <button
+            type="button"
+            onClick={onOpenProfiles}
+            className="inline-flex items-center gap-0.5 text-xs font-medium text-[#f2746d] hover:text-[#ff8a84]"
+          >
+            Manage
+            <ChevronRight className="h-3.5 w-3.5" />
+          </button>
+        </div>
+
+        {profiles.length === 0 ? (
+          <p className="py-3 text-center text-xs text-[#6b7280]">
+            No profiles configured yet.
+          </p>
+        ) : (
+          <div className="space-y-2">
+            {profiles.slice(0, 4).map((profile) => {
+              const termCount =
+                profile.titles.length +
+                profile.characters.length +
+                profile.keywords.length +
+                profile.phrases.length;
+
+              return (
+                <div
+                  key={profile.id}
+                  className="flex items-center justify-between rounded-lg border border-white/[0.05] bg-[#191c23] px-3 py-2"
+                >
+                  <div className="min-w-0 pr-2">
+                    <p className="truncate text-xs font-medium text-white">
+                      {profile.name}
+                    </p>
+                    <p className="text-[11px] text-[#8b92a2]">
+                      {termCount} {termCount === 1 ? 'term' : 'terms'}
+                    </p>
+                  </div>
+                  <Toggle
+                    checked={profile.enabled}
+                    onChange={(next) => onToggleProfile(profile.id, next)}
+                    label={`Toggle ${profile.name}`}
+                  />
+                </div>
+              );
+            })}
+          </div>
+        )}
+      </section>
+    </div>
+  );
+}
